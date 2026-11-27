@@ -297,6 +297,11 @@ bool find_bottom_dot(zbar_image_t *img, sq_dot *dot, unsigned *found_x,
     return false;
 }
 
+static bool is_point_in_image(zbar_image_t *img, const sq_point *p)
+{
+    return p->x >= 0 && p->x < img->width && p->y >= 0 && p->y < img->height;
+}
+
 int _zbar_sq_decode(sq_reader *reader, zbar_image_scanner_t *iscn,
 		    zbar_image_t *img)
 {
@@ -546,6 +551,12 @@ found_start:;
 		bottom_border[x].y + right_border[y].y -
 		    right_border[border_len - 1].y
 	    };
+
+	    if (!(is_point_in_image(img, &top_left_source) &&
+		is_point_in_image(img, &bottom_right_source))) {
+		free(buf);
+		goto free_borders;
+	    }
 
 	    const unsigned char *data = img->data;
 	    unsigned sample_x	      = top_left_source.x;
