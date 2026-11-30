@@ -39,6 +39,17 @@ Install the build tools and development packages used for Fedora builds:
         libX11-devel libjpeg-devel libv4l-devel qt5-qtbase-devel \
         qt5-qtx11extras-devel python3-devel xmlto java-devel
 
+
+openSUSE package dependencies
+-----------------------------
+
+Install the build tools and development packages used for openSUSE builds:
+
+    sudo zypper install meson ninja dbus-1-devel gettext-tools \
+        GraphicsMagick-devel gtk3-devel gobject-introspection-devel \
+        libX11-devel libjpeg8-devel libv4l-devel libqt5-qtbase-devel \
+        libqt5-qtx11extras-devel python3-devel xmlto java-21-openjdk-devel
+
 Building with meson
 -------------------
 
