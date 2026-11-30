@@ -137,6 +137,7 @@ with an integrated bar code scanning and webcam support. In order to build
 it, you need the required dependencies for GIR development. The actual
 package depends on the distribution. On Fedora, it is `pygobject3-devel`.
 On Debian/Ubuntu, it is `libgirepository1.0-dev` and `gir1.2-gtk-3.0`.
+On openSUSE, it is `gobject-introspection-devel` and `typelib-1_0-Gtk-3_0`.
 While GIR builds with Gtk2, It is strongly recommended to use GTK+
 version 3.x, as there are known issues with version 2.x and GIR. Instructions
 about how to use GIR on Python are
