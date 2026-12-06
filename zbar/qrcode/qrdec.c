@@ -4378,8 +4378,9 @@ int _zbar_qr_decode(qr_reader *reader, zbar_image_scanner_t *iscn,
 	qr_code_data_list qrlist;
 	qr_code_data_list_init(&qrlist);
 
-	qr_reader_match_centers(reader, &qrlist, centers, ncenters, bin,
-				img->width, img->height);
+	if (bin)
+	    qr_reader_match_centers(reader, &qrlist, centers, ncenters, bin,
+				    img->width, img->height);
 
 	if (qrlist.nqrdata > 0)
 	    nqrdata = qr_code_data_list_extract_text(&qrlist, iscn, img);

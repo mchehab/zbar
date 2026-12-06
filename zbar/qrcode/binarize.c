@@ -4,6 +4,7 @@
    Foundation; either version 2.1 of the License, or (at your option) any later
    version.*/
 #include "binarize.h"
+#include <limits.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -523,7 +524,7 @@ void qr_binarize(unsigned char *_img,int _width,int _height){
 unsigned char *qr_binarize(const unsigned char *_img, int _width, int _height)
 {
     unsigned char *mask = NULL;
-    if (_width > 0 && _height > 0) {
+    if (_width > 0 && _height > 0 && _width <= INT_MAX / _height) {
 	unsigned *col_sums;
 	int logwindw;
 	int logwindh;
